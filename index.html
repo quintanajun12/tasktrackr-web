@@ -10,6 +10,11 @@
     <h1>TaskTrackr</h1>
     <form id="task-form">
       <input type="text" id="title" placeholder="New task..." required>
+      <select id="priority">
+        <option value="1">High</option>
+        <option value="2" selected>Medium</option>
+        <option value="3">Low</option>
+      </select>
       <button type="submit">Add Task</button>
     </form>
     <ul id="task-list"></ul>
