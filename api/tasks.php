@@ -39,6 +39,13 @@ switch ($action) {
         saveTasks($dataFile, $tasks);
         echo json_encode(["success" => true]);
         break;
+    case 'search':
+        $q = strtolower($_GET['q'] ?? '');
+        $results = array_values(array_filter($tasks, function ($t) use ($q) {
+            return strpos(strtolower($t['title']), $q) !== false;
+        }));
+        echo json_encode($results);
+        break;
     default:
         http_response_code(400);
         echo json_encode(["error" => "Unknown action"]);

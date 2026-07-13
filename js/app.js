@@ -29,4 +29,11 @@ document.getElementById("task-form").addEventListener("submit", async (e) => {
   loadTasks();
 });
 
+document.getElementById("search").addEventListener("input", async (e) => {
+  const q = e.target.value;
+  const res = await fetch(`${API_URL}?action=search&q=${encodeURIComponent(q)}`);
+  const tasks = await res.json();
+  renderTasks(tasks);
+});
+
 loadTasks();
