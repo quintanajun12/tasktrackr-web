@@ -4,7 +4,7 @@
 <div class="container mt-4">
     <div class="card shadow-sm mx-auto" style="max-width: 600px;">
         <div class="card-header bg-white">
-            <h5 class="mb-0">Create Loan for {{ $student->name }}</h5>
+            <h5 class="mb-0">Create Loan for {{ $user->name }}</h5>
         </div>
         <div class="card-body">
 
@@ -18,7 +18,7 @@
                 </div>
             @endif
 
-            <form method="POST" action="{{ route('students.loans.store', $student) }}">
+            <form method="POST" action="{{ route('users.loans.store', $user) }}">
                 @csrf
 
                 <div class="mb-3">
@@ -47,7 +47,7 @@
                 </div>
 
                 <div class="d-flex justify-content-end gap-2">
-                    <a href="{{ route('students.loans.index', $student) }}" class="btn btn-outline-secondary">Cancel</a>
+                    <a href="{{ route('users.loans.index', $user) }}" class="btn btn-outline-secondary">Cancel</a>
                     <button type="submit" class="btn btn-primary">Submit</button>
                 </div>
             </form>

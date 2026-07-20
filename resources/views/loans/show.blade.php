@@ -10,7 +10,7 @@
         <div class="card-body">
             <dl class="row mb-0">
                 <dt class="col-sm-4">Student</dt>
-                <dd class="col-sm-8">{{ $student->name }}</dd>
+                <dd class="col-sm-8">{{ $user->name }}</dd>
 
                 <dt class="col-sm-4">Loan Amount</dt>
                 <dd class="col-sm-8">₱{{ number_format($loan->loan_amount, 2) }}</dd>
@@ -36,7 +36,7 @@
             </dl>
         </div>
         <div class="card-footer bg-white d-flex justify-content-between">
-            <a href="{{ route('students.loans.index', $student) }}" class="btn btn-outline-secondary">Back</a>
+            <a href="{{ route('users.loans.index', $user) }}" class="btn btn-outline-secondary">Back</a>
             <a href="{{ route('loans.payments.index', $loan) }}" class="btn btn-success">
                 <i class="bi bi-credit-card"></i> View Payments
             </a>

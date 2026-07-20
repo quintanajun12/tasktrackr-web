@@ -5,8 +5,8 @@
 
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ route('students.index') }}">Students</a></li>
-            <li class="breadcrumb-item"><a href="{{ route('students.loans.index', $loan->student) }}">{{ $loan->student->name }}'s Loans</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('users.index') }}">Students</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('users.loans.index', $loan->user) }}">{{ $loan->user->name }}'s Loans</a></li>
             <li class="breadcrumb-item active">Payments</li>
         </ol>
     </nav>

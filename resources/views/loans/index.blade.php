@@ -5,7 +5,7 @@
 
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
-        <li class="breadcrumb-item"><a href="{{ route('users.index') }}">Students</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('users.index') }}">Students</a></li>
             <li class="breadcrumb-item active">{{ $user->name }}'s Loans</li>
         </ol>
     </nav>
@@ -20,7 +20,7 @@
     <div class="card shadow-sm">
         <div class="card-header d-flex justify-content-between align-items-center bg-white">
             <h5 class="mb-0"><i class="bi bi-cash-coin"></i> Loans for {{ $user->name }}</h5>
-            <a href="{{ route('user.loans.create', $user) }}" class="btn btn-primary btn-sm">
+            <a href="{{ route('users.loans.create', $user) }}" class="btn btn-primary btn-sm">
                 <i class="bi bi-plus-circle"></i> Create Loan
             </a>
         </div>
