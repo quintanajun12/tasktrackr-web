@@ -11,9 +11,9 @@ function saveTasks($dataFile, $tasks) {
     file_put_contents($dataFile, json_encode($tasks, JSON_PRETTY_PRINT));
 }
 
-function addTask(&$tasks, $title) {
+function addTask(&$tasks, $title, $priority = 3) {
     $newId = count($tasks) ? max(array_column($tasks, 'id')) + 1 : 1;
-    $task = ["id" => $newId, "title" => $title, "status" => "open"];
+    $task = ["id" => $newId, "title" => $title, "status" => "open", "priority" => $priority];
     $tasks[] = $task;
     return $task;
 }
@@ -27,7 +27,8 @@ switch ($action) {
         break;
     case 'add':
         $input = json_decode(file_get_contents('php://input'), true);
-        $task = addTask($tasks, $input['title']);
+        $priority = $input['priority'] ?? 3;
+        $task = addTask($tasks, $input['title'], $priority);
         saveTasks($dataFile, $tasks);
         echo json_encode($task);
         break;
